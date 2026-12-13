@@ -1,0 +1,260 @@
+.snowman-dance {
+  position: absolute;
+  width: 130px;
+  height: 190px;
+  left: 50%;
+  bottom: 23%;
+  margin-left: -65px;
+  z-index: 8;
+  transform-origin: bottom center;
+  pointer-events: none;
+  animation: snowmanDance 4s ease-in-out infinite;
+}
+
+.snowman-hat {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 35px;
+  z-index: 4;
+}
+
+.hat-top {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 44px;
+  height: 30px;
+  margin-left: -22px;
+  background: linear-gradient(120deg, #1a2b4c, #0d1526);
+  border-radius: 6px 6px 2px 2px;
+}
+
+.hat-brim {
+  position: absolute;
+  width: 60px;
+  height: 8px;
+  background: #bd2637;
+  border-radius: 5px;
+  top: 27px;
+  left: -1px;
+}
+
+.snowman-head {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #fff, #e4f2ff 85%);
+  box-shadow:
+    inset -5px -5px 10px #b6c9db,
+    0 3px 10px #ffffff80;
+  z-index: 3;
+}
+
+.snowman-eye {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #131212;
+  border-radius: 50%;
+  top: 35px;
+}
+
+.snowman-eye.left {
+  left: 14px;
+  top: 18px;
+}
+
+.snowman-eye.right {
+  right: 14px;
+  top: 18px;
+}
+
+.snowman-nose {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  width: 16px;
+  height: 8px;
+  background: linear-gradient(90deg, #ffb13b, #ef5a16);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.snowman-smile {
+  position: absolute;
+  width: 18px;
+  height: 8px;
+  border-bottom: 2px solid #35465b;
+  border-radius: 50%;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.snowman-cheek {
+  position: absolute;
+  width: 10px;
+  height: 6px;
+  background: #ff9ca7;
+  border-radius: 50%;
+  top: 35px;
+  filter: blur(2px);
+}
+
+.snowman-cheek.left {
+  left: 8px;
+}
+
+.snowman-cheek.right {
+  right: 8px;
+}
+
+.snowman-body {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  top: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 48% 48% 45% 45%;
+  background: radial-gradient(circle at 35% 25%, white, #dceaf6 85%);
+  box-shadow:
+    inset -7px -7px 12px #b4c9d9,
+    0 3px 10px #ffffff60;
+  z-index: 2;
+}
+
+.snowman-button {
+  position: absolute;
+  left: 50%;
+  margin-left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3b2930;
+}
+
+.snowman-button.one {
+  top: 25px;
+  left: 50%;
+}
+
+.snowman-button.two {
+  top: 45px;
+  left: 50%;
+}
+
+.snowman-scarf {
+  position: absolute;
+  top: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 14px;
+  background: linear-gradient(#e74b53, #a8172b);
+  border-radius: 8px;
+  z-index: 5;
+}
+
+.snowman-arm {
+  position: absolute;
+  top: 100px;
+  width: 32px;
+  height: 6px;
+  background: #8c5732;
+  border-radius: 10px;
+  z-index: 1;
+}
+
+.left-arm {
+  left: 12px;
+  transform-origin: right center;
+  transform: rotate(-20deg);
+  animation: leftArmDance 1s ease-in-out infinite alternate;
+}
+
+.right-arm {
+  right: 5px;
+  transform-origin: left center;
+  transform: rotate(20deg);
+  animation: rightArmDance 1s ease-in-out infinite alternate;
+}
+
+.snowman-arm span {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #c52a3b;
+  border-radius: 50%;
+  top: -4px;
+}
+
+.left-arm span {
+  left: -12px;
+}
+
+.right-arm span {
+  left: 20px;
+}
+
+@keyframes snowmanDance {
+  0%,
+  15% {
+    transform: rotate(0deg) translateY(0);
+  }
+  25%,
+  35% {
+    transform: rotate(-10deg) translateY(-4px);
+  }
+  50%,
+  60% {
+    transform: rotate(10deg) translateY(-4px);
+  }
+  75%,
+  85% {
+    transform: rotate(0deg) translateY(-22px);
+  }
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+@keyframes leftArmDance {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(-60deg);
+  }
+}
+
+@keyframes rightArmDance {
+  from {
+    transform: rotate(20deg);
+  }
+  to {
+    transform: rotate(60deg);
+  }
+}
+
+@media (max-width: 550px) {
+  .snowman-dance {
+    transform-origin: bottom center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowman-dance,
+  .left-arm,
+  .right-arm {
+    animation: none;
+  }
+}
