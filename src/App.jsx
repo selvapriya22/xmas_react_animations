@@ -3,16 +3,17 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Sparkles, X, ArrowUp, ChevronDown, Heart } from "lucide-react";
 import "./App.css";
 import DancingSnowman from "./DancingSnowman";
-
-const IMG = {
-  snowman: "/images/snowman.jpg",
-  globe: "/images/globe.jpg",
-  village: "/images/village.jpg",
-  countdown: "/images/countdown.jpg",
-  celebration: "/images/celebration.jpg",
-  san: "/images/san.png",
-  tree: "/images/tree.jpg",
-};
+import tree1 from "./assets/tree1.png";
+import tree from "./assets/tree.png";
+import snowman from "./assets/snowman.jpg";
+import globe from "./assets/globe.jpg";
+import village from "./assets/village.jpg";
+import countdown from "./assets/countdown.jpg";
+import san from "./assets/san.png";
+import tree2 from "./assets/tree.jpg";
+import santa from "./assets/santa.png";
+import celebration from "./assets/celebration.jpg";
+import christmasSong from "./assets/christmas-song.mp3";
 
 const snowflakes = Array.from({ length: 65 }, (_, i) => ({
   id: i,
@@ -176,7 +177,7 @@ function LoadingScreen({ onComplete }) {
           animate={{ rotate: [-4, 4, -4], scale: [1, 1.08, 1] }}
           transition={{ duration: 3, repeat: Infinity }}
         >
-          <img width={300} src="/images/tree1.png" alt="" />
+          <img width={300} src={tree1} alt="tree" />
         </motion.div>
 
         <div className="loading-logo">CHRISTMAS MAGIC</div>
@@ -294,7 +295,7 @@ function LightingTree() {
   return (
     <div className="lighting-tree-container">
       <img
-        src="/images/tree.png"
+        src={tree}
         alt="Christmas Tree"
         className="base-tree-img"
         style={{
@@ -413,7 +414,7 @@ function App() {
 
   return (
     <>
-      <audio ref={audioRef} src="/audio/christmas-song.mp3" loop />
+      <audio ref={audioRef} src={christmasSong} loop />
 
       <AnimatePresence>
         {loading && <LoadingScreen onComplete={() => setLoading(false)} />}
@@ -430,7 +431,7 @@ function App() {
 
           <header className="nav">
             <a href="#home" className="brand">
-              <img width={100} src="/images/tree1.png" alt="" />
+              <img width={100} src={tree1} alt="tree" />
               CHRISTMAS WONDERLAND
             </a>
 
@@ -455,7 +456,7 @@ function App() {
           <section
             className="hero"
             id="home"
-            style={{ backgroundImage: `url(${IMG.snowman})` }}
+            style={{ backgroundImage: `url(${snowman})` }}
           >
             <div className="hero-overlay" />
 
@@ -534,7 +535,7 @@ function App() {
                     }}
                     aria-label="Click to release Christmas snow"
                   >
-                    <img src={IMG.globe} alt="Christmas Snow Globe" />
+                    <img src={globe} alt="Christmas Snow Globe" />
 
                     <DancingSnowman />
 
@@ -668,7 +669,7 @@ function App() {
           <section
             className="village"
             id="wonderland"
-            style={{ backgroundImage: `url(${IMG.village})` }}
+            style={{ backgroundImage: `url(${village})` }}
           >
             <div className="village-shade" />
 
@@ -849,7 +850,7 @@ function App() {
           <section
             className="countdown-section"
             id="countdown"
-            style={{ backgroundImage: `url(${IMG.countdown})` }}
+            style={{ backgroundImage: `url(${countdown})` }}
           >
             <div className="section-overlay" />
 
@@ -865,7 +866,7 @@ function App() {
                 animate={{ y: [0, -15, 0], rotate: [-3, 3, -3] }}
                 transition={{ duration: 3, repeat: Infinity }}
               >
-                <img width={250} src="/images/santa.png" alt="" />
+                <img width={250} src={santa} alt="" />
               </motion.div>
 
               <button
@@ -879,15 +880,12 @@ function App() {
 
           <section className="celebration" id="celebration">
             <div className="celebration-background">
-              <img
-                src={IMG.celebration}
-                alt="Christmas celebration background"
-              />
+              <img src={celebration} alt="Christmas celebration background" />
             </div>
 
             <div className="santa-walker">
               <div className="santa-sled">
-                <img src={IMG.san} alt="Santa Claus" className="santa-img" />
+                <img src={san} alt="Santa Claus" className="santa-img" />
 
                 <div className="santa-gift-bag">🎁</div>
               </div>
@@ -1049,7 +1047,7 @@ function App() {
           <section
             className="tree-section"
             id="tree"
-            style={{ backgroundImage: `url(${IMG.tree})` }}
+            style={{ backgroundImage: `url(${tree2})` }}
           >
             <div className="tree-content">
               <span>✨ A LITTLE CHRISTMAS MAGIC ✨</span>
@@ -1072,7 +1070,7 @@ function App() {
               animate={{ scale: [1, 1.12, 1] }}
               transition={{ duration: 3, repeat: Infinity }}
             >
-              <img width={300} src="/images/tree1.png" alt="" />
+              <img width={300} src={tree1} alt="tree" />
             </motion.div>
 
             <span>✨ THE GRAND CHRISTMAS ✨</span>
